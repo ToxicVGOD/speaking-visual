@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Retro Bowl</title>
+<style>
+    body {
+        background: #222;
+        color: white;
+        font-family: monospace;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+    canvas {
+        background: green;
+        display: block;
+        margin: 20px auto;
+        border: 3px solid #555;
+    }
+    #scoreboard {
+        font-size: 24px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Mini Retro Bowl</h1>
+<canvas id="gameCanvas" width="400" height="600"></canvas>
+<div id="scoreboard">Player: 0 | CPU: 0</div>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const field = {
+    width: canvas.width,
+    height: canvas.height,
+};
+
+const player = {
+    x: field.width/2 - 15,
+    y: field.height - 50,
+    width: 30,
+    height: 30,
+    color: 'blue',
+    speed: 5
+};
+
+const cpu = {
+    x: field.width/2 - 15,
+    y: 20,
+    width: 30,
+    height: 30,
+    color: 'red'
+};
+
+let ball = {
+    x: player.x + player.width/2,
+    y: player.y,
+    radius: 5,
+    vx: 0,
+    vy: 0,
+    inAir: false
+};
+
+let playerScore = 0;
+let cpuScore = 0;
+
+// Key input
+const keys = {};
+document.addEventListener('keydown', e => keys[e.key] = true);
+document.addEventListener('keyup', e => keys[e.key] = false);
+
+// Game loop
+function gameLoop() {
+    update();
+    draw();
+    requestAnimationFrame(gameLoop);
+}
+
+// Update game objects
+function update() {
+    // Move player
+    if(keys['ArrowLeft'] && player.x > 0) player.x -= player.speed;
+    if(keys['ArrowRight'] && player.x + player.width < field.width) player.x += player.speed;
+    if(keys['ArrowUp'] && player.y > field.height/2) player.y -= player.speed;
+    if(keys['ArrowDown'] && player.y + player.height < field.height - player.height) player.y += player.speed;
+
+    // Shoot/pass ball
+    if(keys[' '] && !ball.inAir) {
+        ball.vx = (cpu.x + cpu.width/2 - ball.x) / 60;
+        ball.vy = -4;
+        ball.inAir = true;
+    }
+
+    // Ball movement
+    if(ball.inAir) {
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+        ball.vy += 0.1; // gravity
+
+        // Check for scoring
+        if(ball.y <= cpu.y + cpu.height) {
+            playerScore++;
+            resetBall();
+        }
+        if(ball.y >= player.y) {
+            cpuScore++;
+            resetBall();
+        }
+    } else {
+        ball.x = player.x + player.width/2;
+        ball.y = player.y;
+    }
+
+    // Update scoreboard
+    document.getElementById("scoreboard").innerText = `Player: ${playerScore} | CPU: ${cpuScore}`;
+}
+
+// Reset ball after score
+function resetBall() {
+    ball.inAir = false;
+    ball.vx = 0;
+    ball.vy = 0;
+}
+
+// Draw everything
+function draw() {
+    ctx.clearRect(0, 0, field.width, field.height);
+
+    // Draw player
+    ctx.fillStyle = player.color;
+    ctx.fillRect(player.x, player.y, player.width, player.height);
+
+    // Draw CPU
+    ctx.fillStyle = cpu.color;
+    ctx.fillRect(cpu.x, cpu.y, cpu.width, cpu.height);
+
+    // Draw ball
+    ctx.fillStyle = 'white';
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+gameLoop();
+</script>
+
+<p>Use Arrow Keys to move. Spacebar to throw the ball!</p>
+
+</body>
+</html>
