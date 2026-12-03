@@ -257,6 +257,7 @@
       border-radius: 8px;
       cursor: pointer;
       transition: background 0.2s, box-shadow 0.2s;
+      margin-right: 8px;
     }
 
     .ctrl-btn:hover {
@@ -264,14 +265,88 @@
       box-shadow: 0 0 12px rgba(124, 77, 255, 0.5);
     }
 
-    iframe {
+    /* Frame Wrapper & Poki-Style Loading Overlay */
+    .frame-wrapper {
+      position: relative;
       width: 100%;
       height: 78vh;
+      border-radius: 0 0 12px 12px;
+      overflow: hidden;
       border: 1px solid rgba(124, 77, 255, 0.25);
       border-top: none;
-      border-radius: 0 0 12px 12px;
+      background: #090a10;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
       background: black;
       display: block;
+    }
+
+    #loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #181a29 0%, #07080d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      transition: opacity 0.4s ease;
+    }
+
+    .loader-icon-box {
+      width: 96px;
+      height: 96px;
+      background: linear-gradient(135deg, var(--accent), #00cec9);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(124, 77, 255, 0.45);
+      animation: bouncePulse 1.4s infinite ease-in-out;
+    }
+
+    @keyframes bouncePulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.04); }
+    }
+
+    #loader-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-track {
+      width: 280px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      padding: 2px;
+      border: 1px solid rgba(124, 77, 255, 0.4);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #00cec9);
+      border-radius: 20px;
+      transition: width 0.15s ease-out;
+      box-shadow: 0 0 10px rgba(0, 206, 201, 0.6);
+    }
+
+    #loader-percent {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     #no-results {
@@ -310,13 +385,14 @@
       <button class="cat-btn" onclick="setCategory('sandbox', this)">Sandbox</button>
       <button class="cat-btn" onclick="setCategory('driving', this)">Driving</button>
       <button class="cat-btn" onclick="setCategory('sports', this)">Sports</button>
-      <button class="cat-btn" onclick="setCategory('multiplayer', this)">Multiplayer</button>
+      <button class="cat-btn" onclick="setCategory('action', this)">Action</button>
+      <button class="cat-btn" onclick="setCategory('arcade', this)">Arcade</button>
+      <button class="cat-btn" onclick="setCategory('strategy', this)">Strategy</button>
     </div>
 
     <!-- Game Boxes -->
     <div class="grid" id="menu">
-      
-      <div class="card" data-category="sandbox multiplayer" onclick="openGame('eaglercraft1-12-wasm.html')">
+      <div class="card" data-category="sandbox multiplayer" onclick="openGame('eaglercraft1-12-wasm.html', this)">
         <div class="card-banner">⛏️</div>
         <div class="card-info">
           <h3>Eaglercraft WASM</h3>
@@ -324,7 +400,7 @@
         </div>
       </div>
 
-      <div class="card" data-category="sandbox multiplayer" onclick="openGame('Eaglercraft_1.12.2_u3_Offline.html')">
+      <div class="card" data-category="sandbox multiplayer" onclick="openGame('Eaglercraft_1.12.2_u3_Offline.html', this)">
         <div class="card-banner">🧱</div>
         <div class="card-info">
           <h3>Eaglercraft JAVA</h3>
@@ -332,7 +408,7 @@
         </div>
       </div>
 
-      <div class="card" data-category="driving" onclick="openGame('drivemad.html')">
+      <div class="card" data-category="driving" onclick="openGame('drivemad.html', this)">
         <div class="card-banner">🚙</div>
         <div class="card-info">
           <h3>Drive Mad</h3>
@@ -340,7 +416,7 @@
         </div>
       </div>
 
-      <div class="card" data-category="sports multiplayer" onclick="openGame('clbasketrandom.html')">
+      <div class="card" data-category="sports multiplayer" onclick="openGame('basketrandom.html', this)">
         <div class="card-banner">🏀</div>
         <div class="card-info">
           <h3>Basket Random</h3>
@@ -348,33 +424,384 @@
         </div>
       </div>
 
+      <div class="card" data-category="action arcade" onclick="openGame('ovo.html', this)">
+        <div class="card-banner">🏃</div>
+        <div class="card-info">
+          <h3>OvO</h3>
+          <span class="card-tag">Action</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="action arcade" onclick="openGame('ovo2.html', this)">
+        <div class="card-banner">🏃‍♂️</div>
+        <div class="card-info">
+          <h3>OvO 2</h3>
+          <span class="card-tag">Action</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="action arcade" onclick="openGame('leveldevil.html', this)">
+        <div class="card-banner">😈</div>
+        <div class="card-info">
+          <h3>Level Devil</h3>
+          <span class="card-tag">Action</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="sports" onclick="openGame('retrobowl.html', this)">
+        <div class="card-banner">🏈</div>
+        <div class="card-info">
+          <h3>Retrobowl</h3>
+          <span class="card-tag">Sports</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving arcade" onclick="openGame('driftboss.html', this)">
+        <div class="card-banner">🏎️</div>
+        <div class="card-info">
+          <h3>Drift Boss</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="arcade" onclick="openGame('cookieclicker.html', this)">
+        <div class="card-banner">🍪</div>
+        <div class="card-info">
+          <h3>Cookie Clicker</h3>
+          <span class="card-tag">Arcade</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="sports multiplayer" onclick="openGame('basketballstars.html', this)">
+        <div class="card-banner">⛹️</div>
+        <div class="card-info">
+          <h3>Basketball Stars</h3>
+          <span class="card-tag">Sports</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="sandbox arcade" onclick="openGame('melonplayground.html', this)">
+        <div class="card-banner">🍉</div>
+        <div class="card-info">
+          <h3>Melon Playground</h3>
+          <span class="card-tag">Sandbox</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="action arcade" onclick="openGame('stickmanhook.html', this)">
+        <div class="card-banner">🪝</div>
+        <div class="card-info">
+          <h3>Stickman Hook</h3>
+          <span class="card-tag">Action</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="arcade" onclick="openGame('slope.html', this)">
+        <div class="card-banner">🏔️</div>
+        <div class="card-info">
+          <h3>Slope</h3>
+          <span class="card-tag">Arcade</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="arcade multiplayer" onclick="openGame('badicecream.html', this)">
+        <div class="card-banner">🍦</div>
+        <div class="card-info">
+          <h3>Bad Ice Cream</h3>
+          <span class="card-tag">Arcade</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="arcade multiplayer" onclick="openGame('badicecream2.html', this)">
+        <div class="card-banner">🍨</div>
+        <div class="card-info">
+          <h3>Bad Ice Cream 2</h3>
+          <span class="card-tag">Arcade</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="arcade multiplayer" onclick="openGame('badicecream3.html', this)">
+        <div class="card-banner">🍧</div>
+        <div class="card-info">
+          <h3>Bad Ice Cream 3</h3>
+          <span class="card-tag">Arcade</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving action" onclick="openGame('motox3m.html', this)">
+        <div class="card-banner">🏍️</div>
+        <div class="card-info">
+          <h3>Moto X3M</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving action" onclick="openGame('motox3m2.html', this)">
+        <div class="card-banner">🏍️</div>
+        <div class="card-info">
+          <h3>Moto X3M 2</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving action" onclick="openGame('motox3m3.html', this)">
+        <div class="card-banner">🏍️</div>
+        <div class="card-info">
+          <h3>Moto X3M 3</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving action" onclick="openGame('motox3mpoolparty.html', this)">
+        <div class="card-banner">🏊</div>
+        <div class="card-info">
+          <h3>Moto X3M Pool Party</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving action" onclick="openGame('motox3mspookyland.html', this)">
+        <div class="card-banner">🎃</div>
+        <div class="card-info">
+          <h3>Moto X3M Spooky Land</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving action" onclick="openGame('motox3mwinter.html', this)">
+        <div class="card-banner">❄️</div>
+        <div class="card-info">
+          <h3>Moto X3M Winter</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="action multiplayer" onclick="openGame('paperio2.html', this)">
+        <div class="card-banner">📄</div>
+        <div class="card-info">
+          <h3>Paper.io 2</h3>
+          <span class="card-tag">Action</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving" onclick="openGame('parkingfury.html', this)">
+        <div class="card-banner">🅿️</div>
+        <div class="card-info">
+          <h3>Parking Fury</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving" onclick="openGame('parkingfury2.html', this)">
+        <div class="card-banner">🅿️</div>
+        <div class="card-info">
+          <h3>Parking Fury 2</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving" onclick="openGame('parkingfury3.html', this)">
+        <div class="card-banner">🅿️</div>
+        <div class="card-info">
+          <h3>Parking Fury 3</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="sports multiplayer" onclick="openGame('soccerrandom.html', this)">
+        <div class="card-banner">⚽</div>
+        <div class="card-info">
+          <h3>Soccer Random</h3>
+          <span class="card-tag">Sports</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="sports multiplayer" onclick="openGame('boxingrandom.html', this)">
+        <div class="card-banner">🥊</div>
+        <div class="card-info">
+          <h3>Boxing Random</h3>
+          <span class="card-tag">Sports</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving sandbox" onclick="openGame('madalinstuntcars2.html', this)">
+        <div class="card-banner">🚘</div>
+        <div class="card-info">
+          <h3>Madalin Stunt Cars 2</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="action multiplayer" onclick="openGame('ragdollarchers.htm', this)">
+        <div class="card-banner">🏹</div>
+        <div class="card-info">
+          <h3>Ragdoll Archers</h3>
+          <span class="card-tag">Action</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="driving sandbox" onclick="openGame('polytrack.html', this)">
+        <div class="card-banner">🛤️</div>
+        <div class="card-info">
+          <h3>Polytrack</h3>
+          <span class="card-tag">Driving</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="strategy" onclick="openGame('plantsvszombies.html', this)">
+        <div class="card-banner">🌻</div>
+        <div class="card-info">
+          <h3>Plants VS Zombies</h3>
+          <span class="card-tag">Strategy</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="action" onclick="openGame('timeshooter2.html', this)">
+        <div class="card-banner">⏳</div>
+        <div class="card-info">
+          <h3>Time Shooter 2</h3>
+          <span class="card-tag">Action</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="action" onclick="openGame('timeshooter3.htm', this)">
+        <div class="card-banner">⏰</div>
+        <div class="card-info">
+          <h3>Time Shooter 3</h3>
+          <span class="card-tag">Action</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="arcade" onclick="openGame('tinyfishing.html', this)">
+        <div class="card-banner">🎣</div>
+        <div class="card-info">
+          <h3>Tiny Fishing</h3>
+          <span class="card-tag">Arcade</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="arcade" onclick="openGame('tombofthemask.htm', this)">
+        <div class="card-banner">🎭</div>
+        <div class="card-info">
+          <h3>Tomb of the Mask</h3>
+          <span class="card-tag">Arcade</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="sports multiplayer" onclick="openGame('superliquidsoccer.html', this)">
+        <div class="card-banner">⚽</div>
+        <div class="card-info">
+          <h3>Super Liquid Soccer</h3>
+          <span class="card-tag">Sports</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="action arcade" onclick="openGame('ovo3dimensions.html', this)">
+        <div class="card-banner">🧊</div>
+        <div class="card-info">
+          <h3>OvO 3 Dimensions</h3>
+          <span class="card-tag">Action</span>
+        </div>
+      </div>
     </div>
 
     <div id="no-results">No games found matching your search.</div>
   </div>
 
-  <!-- Game Player & Fullscreen Button -->
+  <!-- Game Player & Action Buttons -->
   <div id="player-container">
     <div class="player-controls">
-      <button class="ctrl-btn" onclick="closeGame()">⬅ Back to Games</button>
-      <button class="ctrl-btn" onclick="goFullscreen()">⛶ Fullscreen</button>
+      <div>
+        <button class="ctrl-btn" onclick="closeGame()">⬅ Back to Games</button>
+        <button class="ctrl-btn" onclick="goFullscreen()">⛶ Fullscreen</button>
+        <button class="ctrl-btn" onclick="openInNewTab()">↗ Open in New Tab</button>
+      </div>
     </div>
-    <iframe id="game-frame" src=""></iframe>
+    <div class="frame-wrapper">
+      <!-- Poki-Style Loading Screen -->
+      <div id="loading-overlay">
+        <div class="loader-icon-box" id="loader-icon">🎮</div>
+        <div id="loader-title">Loading Game...</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div id="loader-percent">0%</div>
+      </div>
+
+      <iframe id="game-frame" src=""></iframe>
+    </div>
   </div>
 
   <script>
     const hubView = document.getElementById('hub-view');
     const player = document.getElementById('player-container');
     const frame = document.getElementById('game-frame');
-    let currentCategory = 'all';
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const progressFill = document.getElementById('progress-fill');
+    const loaderPercent = document.getElementById('loader-percent');
+    const loaderTitle = document.getElementById('loader-title');
+    const loaderIcon = document.getElementById('loader-icon');
 
-    function openGame(file) {
+    let currentCategory = 'all';
+    let currentGame = '';
+    let loadInterval = null;
+    let progress = 0;
+
+    function openGame(file, cardElement) {
+      currentGame = file;
+
+      // Grab the game's title & icon from the clicked card
+      if (cardElement) {
+        loaderTitle.innerText = cardElement.querySelector('h3').innerText;
+        loaderIcon.innerText = cardElement.querySelector('.card-banner').innerText;
+      } else {
+        loaderTitle.innerText = 'Loading Game...';
+        loaderIcon.innerText = '🎮';
+      }
+
+      // Reset & show loading overlay
+      clearInterval(loadInterval);
+      progress = 0;
+      progressFill.style.width = '0%';
+      loaderPercent.innerText = '0%';
+      loadingOverlay.style.display = 'flex';
+      loadingOverlay.style.opacity = '1';
+
       hubView.style.display = 'none';
       player.style.display = 'block';
+
+      // Smoothly animate progress up to 92% while waiting for the iframe to finish loading
+      loadInterval = setInterval(() => {
+        if (progress < 92) {
+          const step = Math.max(1, Math.floor((95 - progress) * 0.14));
+          progress = Math.min(92, progress + step);
+          progressFill.style.width = progress + '%';
+          loaderPercent.innerText = progress + '%';
+        }
+      }, 100);
+
+      // Snap to 100% and fade out once the game's HTML finishes loading
+      frame.onload = function () {
+        if (!currentGame) return;
+        clearInterval(loadInterval);
+        progressFill.style.width = '100%';
+        loaderPercent.innerText = '100%';
+
+        setTimeout(() => {
+          loadingOverlay.style.opacity = '0';
+          setTimeout(() => {
+            loadingOverlay.style.display = 'none';
+          }, 400);
+        }, 300);
+      };
+
       frame.src = file;
     }
 
     function closeGame() {
+      clearInterval(loadInterval);
+      currentGame = '';
+      frame.onload = null;
       frame.src = '';
       player.style.display = 'none';
       hubView.style.display = 'block';
@@ -385,6 +812,13 @@
         frame.requestFullscreen();
       } else if (frame.webkitRequestFullscreen) {
         frame.webkitRequestFullscreen();
+      }
+    }
+
+    function openInNewTab() {
+      if (currentGame) {
+        window.open(currentGame, '_blank');
+        closeGame();
       }
     }
 
@@ -424,3 +858,5 @@
 
 </body>
 </html>
+
+
