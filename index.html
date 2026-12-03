@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Arcade</title>
+  <title>Spectral Arcade</title>
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <style>
     :root {
       --bg-dark: #050508;
-      --bg-nav: rgba(16, 17, 26, 0.85);
-      --bg-card: rgba(26, 28, 41, 0.85);
+      --bg-nav: #10111a;
+      --bg-card: #1a1c29;
       --accent: #7c4dff;
       --accent-hover: #9c7aff;
       --text-main: #ffffff;
@@ -27,29 +27,12 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
-      /* Space / Galaxy Background with White Star Dots & Nebula Glows */
+      /* Optimized Lightweight Space Background */
       background-image: 
         radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 80px 120px, rgba(255,255,255,0.9), rgba(0,0,0,0)),
-        radial-gradient(1px 1px at 140px 50px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(1.5px 1.5px at 200px 180px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
-        radial-gradient(1px 1px at 260px 90px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 310px 210px, rgba(255,255,255,0.85), rgba(0,0,0,0)),
-        radial-gradient(1px 1px at 50px 230px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(ellipse at 15% 20%, rgba(108, 92, 231, 0.18) 0%, transparent 50%),
-        radial-gradient(ellipse at 85% 75%, rgba(0, 184, 212, 0.14) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 50%, rgba(142, 36, 170, 0.1) 0%, transparent 65%);
-      background-size: 
-        350px 260px, 
-        350px 260px, 
-        350px 260px, 
-        350px 260px, 
-        350px 260px, 
-        350px 260px, 
-        350px 260px, 
-        100% 100%, 
-        100% 100%, 
-        100% 100%;
+        radial-gradient(1.5px 1.5px at 150px 180px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+        radial-gradient(ellipse at 50% 50%, rgba(108, 92, 231, 0.12) 0%, transparent 70%);
+      background-size: 300px 300px, 300px 300px, 100% 100%;
       background-attachment: fixed;
     }
 
@@ -59,13 +42,12 @@
       align-items: center;
       justify-content: space-between;
       background-color: var(--bg-nav);
-      backdrop-filter: blur(10px);
       padding: 12px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
       border-bottom: 1px solid rgba(124, 77, 255, 0.2);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
       gap: 20px;
     }
 
@@ -91,7 +73,6 @@
       letter-spacing: 1px;
       color: var(--text-main);
       overflow: hidden;
-      box-shadow: 0 0 12px rgba(124, 77, 255, 0.2);
     }
 
     .logo-placeholder img {
@@ -111,16 +92,15 @@
       padding: 10px 18px;
       border-radius: 25px;
       border: 2px solid rgba(124, 77, 255, 0.3);
-      background-color: rgba(10, 11, 18, 0.9);
+      background-color: #0a0b12;
       color: var(--text-main);
       font-size: 15px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s;
     }
 
     .search-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 12px rgba(124, 77, 255, 0.35);
     }
 
     /* Game Grid */
@@ -133,32 +113,31 @@
       margin: 0 auto;
     }
 
-    /* Modern Game Card */
+    /* Modern Game Card with GPU acceleration optimization */
     .card {
       background-color: var(--bg-card);
-      backdrop-filter: blur(8px);
       border-radius: 16px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      transform: translateZ(0); /* Forces GPU layer acceleration */
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       display: flex;
       flex-direction: column;
       border: 2px solid rgba(255, 255, 255, 0.06);
     }
 
     .card:hover {
-      transform: translateY(-6px) scale(1.02);
+      transform: translateY(-4px) translateZ(0);
       border-color: var(--accent);
-      box-shadow: 0 10px 25px rgba(124, 77, 255, 0.35);
+      box-shadow: 0 8px 20px rgba(124, 77, 255, 0.25);
     }
 
     .card-banner {
       height: 110px;
-      background: linear-gradient(135deg, rgba(43, 47, 68, 0.5), rgba(18, 20, 32, 0.7));
+      background: linear-gradient(135deg, #2b2f44, #121420);
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
     .card-info {
@@ -184,7 +163,6 @@
       justify-content: space-between;
       align-items: center;
       background: var(--bg-nav);
-      backdrop-filter: blur(10px);
       padding: 12px 20px;
       border-radius: 12px 12px 0 0;
       border: 1px solid rgba(124, 77, 255, 0.25);
@@ -200,13 +178,12 @@
       font-weight: 600;
       border-radius: 8px;
       cursor: pointer;
-      transition: background 0.2s, box-shadow 0.2s;
+      transition: background 0.2s;
       margin-right: 8px;
     }
 
     .ctrl-btn:hover {
       background: var(--accent-hover);
-      box-shadow: 0 0 12px rgba(124, 77, 255, 0.5);
     }
 
     /* Frame Wrapper & Poki-Style Loading Overlay */
@@ -232,44 +209,36 @@
     #loading-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, #181a29 0%, #07080d 100%);
+      background: #0f1018;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       z-index: 20;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.3s ease;
     }
 
     .loader-icon-box {
-      width: 96px;
-      height: 96px;
+      width: 90px;
+      height: 90px;
       background: linear-gradient(135deg, var(--accent), #00cec9);
-      border-radius: 24px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 48px;
+      font-size: 40px;
       margin-bottom: 18px;
-      box-shadow: 0 10px 30px rgba(124, 77, 255, 0.45);
-      animation: bouncePulse 1.4s infinite ease-in-out;
-    }
-
-    @keyframes bouncePulse {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-8px) scale(1.04); }
     }
 
     #loader-title {
       font-size: 24px;
       font-weight: 800;
       margin-bottom: 20px;
-      letter-spacing: 0.5px;
     }
 
     .progress-track {
       width: 280px;
-      height: 14px;
+      height: 12px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 20px;
       overflow: hidden;
@@ -283,7 +252,6 @@
       background: linear-gradient(90deg, var(--accent), #00cec9);
       border-radius: 20px;
       transition: width 0.15s ease-out;
-      box-shadow: 0 0 10px rgba(0, 206, 201, 0.6);
     }
 
     #loader-percent {
@@ -306,12 +274,8 @@
 
   <!-- Top Navigation Bar -->
   <nav class="navbar">
-    <!-- RECTANGULAR LOGO SPACE (Change "SPECTRAL" to your title or use an <img> tag) -->
     <div class="logo-container" onclick="closeGame()">
-      <div class="logo-placeholder">
-        SPECTRAL
-        <!-- To use an image instead, replace text above with: <img src="logo.png" alt="Logo"> -->
-      </div>
+      <div class="logo-placeholder">SPECTRAL</div>
     </div>
 
     <!-- Search Bar -->
@@ -326,275 +290,159 @@
     <div class="grid" id="menu">
       <div class="card" onclick="openGame('eaglercraft1-12-wasm.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Eaglercraft WASM</h3>
-        </div>
+        <div class="card-info"><h3>Eaglercraft WASM</h3></div>
       </div>
-
       <div class="card" onclick="openGame('Eaglercraft_1.12.2_u3_Offline.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Eaglercraft JAVA</h3>
-        </div>
+        <div class="card-info"><h3>Eaglercraft JAVA</h3></div>
       </div>
-
       <div class="card" onclick="openGame('drivemad.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Drive Mad</h3>
-        </div>
+        <div class="card-info"><h3>Drive Mad</h3></div>
       </div>
-
       <div class="card" onclick="openGame('basketrandom.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Basket Random</h3>
-        </div>
+        <div class="card-info"><h3>Basket Random</h3></div>
       </div>
-
       <div class="card" onclick="openGame('ovo.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>OvO</h3>
-        </div>
+        <div class="card-info"><h3>OvO</h3></div>
       </div>
-
       <div class="card" onclick="openGame('ovo2.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>OvO 2</h3>
-        </div>
+        <div class="card-info"><h3>OvO 2</h3></div>
       </div>
-
       <div class="card" onclick="openGame('leveldevil.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Level Devil</h3>
-        </div>
+        <div class="card-info"><h3>Level Devil</h3></div>
       </div>
-
       <div class="card" onclick="openGame('retrobowl.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Retrobowl</h3>
-        </div>
+        <div class="card-info"><h3>Retrobowl</h3></div>
       </div>
-
       <div class="card" onclick="openGame('driftboss.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Drift Boss</h3>
-        </div>
+        <div class="card-info"><h3>Drift Boss</h3></div>
       </div>
-
       <div class="card" onclick="openGame('cookieclicker.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Cookie Clicker</h3>
-        </div>
+        <div class="card-info"><h3>Cookie Clicker</h3></div>
       </div>
-
       <div class="card" onclick="openGame('basketballstars.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Basketball Stars</h3>
-        </div>
+        <div class="card-info"><h3>Basketball Stars</h3></div>
       </div>
-
       <div class="card" onclick="openGame('melonplayground.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Melon Playground</h3>
-        </div>
+        <div class="card-info"><h3>Melon Playground</h3></div>
       </div>
-
       <div class="card" onclick="openGame('stickmanhook.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Stickman Hook</h3>
-        </div>
+        <div class="card-info"><h3>Stickman Hook</h3></div>
       </div>
-
       <div class="card" onclick="openGame('slope.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Slope</h3>
-        </div>
+        <div class="card-info"><h3>Slope</h3></div>
       </div>
-
       <div class="card" onclick="openGame('badicecream.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Bad Ice Cream</h3>
-        </div>
+        <div class="card-info"><h3>Bad Ice Cream</h3></div>
       </div>
-
       <div class="card" onclick="openGame('badicecream2.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Bad Ice Cream 2</h3>
-        </div>
+        <div class="card-info"><h3>Bad Ice Cream 2</h3></div>
       </div>
-
       <div class="card" onclick="openGame('badicecream3.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Bad Ice Cream 3</h3>
-        </div>
+        <div class="card-info"><h3>Bad Ice Cream 3</h3></div>
       </div>
-
       <div class="card" onclick="openGame('motox3m.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Moto X3M</h3>
-        </div>
+        <div class="card-info"><h3>Moto X3M</h3></div>
       </div>
-
       <div class="card" onclick="openGame('motox3m2.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Moto X3M 2</h3>
-        </div>
+        <div class="card-info"><h3>Moto X3M 2</h3></div>
       </div>
-
       <div class="card" onclick="openGame('motox3m3.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Moto X3M 3</h3>
-        </div>
+        <div class="card-info"><h3>Moto X3M 3</h3></div>
       </div>
-
       <div class="card" onclick="openGame('motox3mpoolparty.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Moto X3M Pool Party</h3>
-        </div>
+        <div class="card-info"><h3>Moto X3M Pool Party</h3></div>
       </div>
-
       <div class="card" onclick="openGame('motox3mspookyland.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Moto X3M Spooky Land</h3>
-        </div>
+        <div class="card-info"><h3>Moto X3M Spooky Land</h3></div>
       </div>
-
       <div class="card" onclick="openGame('motox3mwinter.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Moto X3M Winter</h3>
-        </div>
+        <div class="card-info"><h3>Moto X3M Winter</h3></div>
       </div>
-
       <div class="card" onclick="openGame('paperio2.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Paper.io 2</h3>
-        </div>
+        <div class="card-info"><h3>Paper.io 2</h3></div>
       </div>
-
       <div class="card" onclick="openGame('parkingfury.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Parking Fury</h3>
-        </div>
+        <div class="card-info"><h3>Parking Fury</h3></div>
       </div>
-
       <div class="card" onclick="openGame('parkingfury2.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Parking Fury 2</h3>
-        </div>
+        <div class="card-info"><h3>Parking Fury 2</h3></div>
       </div>
-
       <div class="card" onclick="openGame('parkingfury3.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Parking Fury 3</h3>
-        </div>
+        <div class="card-info"><h3>Parking Fury 3</h3></div>
       </div>
-
       <div class="card" onclick="openGame('soccerrandom.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Soccer Random</h3>
-        </div>
+        <div class="card-info"><h3>Soccer Random</h3></div>
       </div>
-
       <div class="card" onclick="openGame('boxingrandom.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Boxing Random</h3>
-        </div>
+        <div class="card-info"><h3>Boxing Random</h3></div>
       </div>
-
       <div class="card" onclick="openGame('madalinstuntcars2.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Madalin Stunt Cars 2</h3>
-        </div>
+        <div class="card-info"><h3>Madalin Stunt Cars 2</h3></div>
       </div>
-
       <div class="card" onclick="openGame('ragdollarchers.htm', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Ragdoll Archers</h3>
-        </div>
+        <div class="card-info"><h3>Ragdoll Archers</h3></div>
       </div>
-
       <div class="card" onclick="openGame('polytrack.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Polytrack</h3>
-        </div>
+        <div class="card-info"><h3>Polytrack</h3></div>
       </div>
-
       <div class="card" onclick="openGame('plantsvszombies.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Plants VS Zombies</h3>
-        </div>
+        <div class="card-info"><h3>Plants VS Zombies</h3></div>
       </div>
-
       <div class="card" onclick="openGame('timeshooter2.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Time Shooter 2</h3>
-        </div>
+        <div class="card-info"><h3>Time Shooter 2</h3></div>
       </div>
-
       <div class="card" onclick="openGame('timeshooter3.htm', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Time Shooter 3</h3>
-        </div>
+        <div class="card-info"><h3>Time Shooter 3</h3></div>
       </div>
-
       <div class="card" onclick="openGame('tinyfishing.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Tiny Fishing</h3>
-        </div>
+        <div class="card-info"><h3>Tiny Fishing</h3></div>
       </div>
-
       <div class="card" onclick="openGame('tombofthemask.htm', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Tomb of the Mask</h3>
-        </div>
+        <div class="card-info"><h3>Tomb of the Mask</h3></div>
       </div>
-
       <div class="card" onclick="openGame('superliquidsoccer.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>Super Liquid Soccer</h3>
-        </div>
+        <div class="card-info"><h3>Super Liquid Soccer</h3></div>
       </div>
-
       <div class="card" onclick="openGame('ovo3dimensions.html', this)">
         <div class="card-banner"></div>
-        <div class="card-info">
-          <h3>OvO 3 Dimensions</h3>
-        </div>
+        <div class="card-info"><h3>OvO 3 Dimensions</h3></div>
       </div>
     </div>
 
@@ -611,7 +459,7 @@
       </div>
     </div>
     <div class="frame-wrapper">
-      <!-- Poki-Style Loading Screen -->
+      <!-- Loading Overlay -->
       <div id="loading-overlay">
         <div class="loader-icon-box" id="loader-icon">🎮</div>
         <div id="loader-title">Loading Game...</div>
@@ -633,7 +481,6 @@
     const progressFill = document.getElementById('progress-fill');
     const loaderPercent = document.getElementById('loader-percent');
     const loaderTitle = document.getElementById('loader-title');
-    const loaderIcon = document.getElementById('loader-icon');
 
     let currentGame = '';
     let loadInterval = null;
@@ -677,8 +524,8 @@
           loadingOverlay.style.opacity = '0';
           setTimeout(() => {
             loadingOverlay.style.display = 'none';
-          }, 400);
-        }, 300);
+          }, 300);
+        }, 200);
       };
 
       frame.src = file;
@@ -731,3 +578,4 @@
 
 </body>
 </html>
+
